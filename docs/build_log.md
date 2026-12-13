@@ -19,6 +19,89 @@ It ensures reproducibility, proper project organization, and seamless synchroniz
 
 ✅ Phase 0 Completed
 Next Phase → **Phase 1: Real-Time Event Simulation and Data Generation**
+```
+MULTI-ECHELON MARITIME & TRI-SERVICE DEPLOYMENT CONOPS (CHANNEL B: KINETIC SAFETY MODE)
+
+[ROLE 1/2: DENIED-CASEVAC AFLOAT / TRANSIT]          [ROLE 3/4: SHORE / COMMAND SURGEON HUB]
+Destroyer/Frigate Sickbay | Amphibious Ship          INHS Asvini / Kalyani / Sanjivani &
+Island Outpost | Armored Evacuation Pod              Tri-Service Command Surgical Centres
+┌───────────────────────────────────────────────┐    ┌─────────────────────────────────────────┐ 
+| NEXUS-AVATAR Local Kinetic Safety Supervisor  |    | Remote Specialist Surgeon Console       |
+| - Channel B1 (Shared-Control Tele-Surgery):   |◄---| - Low-BW / Intermittent SATCOM/HF Link  |
+|   Filters tremor, latches ZOH zero-velocity   |    | - Issues Macro-Targets / Tele-Guidance  |
+|   on link drop, polices 1.0 mm arterial walls |    |   (Never Trusted Without Local 1 kHz    |
+| - Channel B2 (Autonomous Golden-Hour Mode):   |    |    HOCBF & 4.0 ns FPGA Hardware Gate)   |
+|   Causal Q^do hemostatic packing & vascular   |    └─────────────────────────────────────────┘
+|   clamping under Sea-State 4-5 / Cat-20 shock |
+| - 1 kHz Bare-Metal HOCBF QP + 4.0 ns FPGA     |    [OPTIONAL HORIZON-1 UPSTREAM FEED]
+|   Watchdog -> <=0.60 ms RL Crowbar Arrest     |◄--- Standard 60 Hz SDF/Encoders OR Optional
+└───────────────────────────────────────────────┘      Zero-Copy Bus from NEXUS-EDGE (H1)
+
+• Role 1 / Role 2 Denied-CASEVAC Stabilization (Channel B2 — Autonomous Mode):
+  When monsoon sea states, hostile airspace, or high-altitude terrain deny
+  evacuation from a warship sickbay, island outpost, or armored field ambulance
+  (powered off MIL-STD-1275E 28V DC / marine buses), NEXUS-AVATAR translates
+  unconfounded causal Q^do decisions into jerk-bounded (<=2.0 m/s^3) C^2 cubic
+  Bézier trajectories for closed-loop hemostatic packing, arterial vessel
+  occlusion, or shrapnel stabilization—strictly policed by the 1 kHz bare-metal
+  Nagumo-HOCBF QP (>=1.0 mm clearance) and 4.0 ns / <=0.60 ms zero-torque RL
+  crowbar cutoff.
+• Role 3/4 Shore-to-Ship Surgical Reachback (Channel B1 — Shared-Control
+  Tele-Robotic Mode): Specialist trauma surgeons at INHS Asvini/Kalyani or
+  Command Hospitals remotely supervise forward manipulators over contested
+  links; NEXUS-AVATAR locally immunizes the patient against surgeon tremor,
+  variable link latency, and sudden RF dropouts via 100 ms ZOH zero-velocity
+  braking splines while enforcing hard 1.0 mm vascular no-fly barriers locally.
+```
+```
+MULTI-ECHELON MARITIME & TRI-SERVICE DEPLOYMENT CONOPS (CHANNEL A: COPILOT MODE)
+
+[ROLE 1: AFLOAT / FORWARD]        [ROLE 2: TRANSIT / AFLOAT SURGICAL]     [ROLE 3/4: SHORE / COMMAND]
+Destroyer/Frigate/Submarine       Amphibious Ship Sickbay / Naval Helo    INHS Asvini / Kalyani / Sanjivani
+Sickbay | Island Post | Army BAP  CASEVAC | IAF Flight | Armored Amb.     & Tri-Service Command Hospitals
+┌──────────────────────────────┐  ┌────────────────────────────────────┐  ┌───────────────────────────────┐
+| Portable / Compact Edge Pod  |  | Ruggedized 28V DC / Marine Node    |  | Full-Aperture Hospital Node   |
+| - Zero-Mod Optical Tap       |  | - MIL-STD-1275E / 461G Hardened    |  | - Air-Gapped CvRDT Reconcile  |
+| - Channel A (12.60 ms AR HUD)|  | -SE(3) Roll/Vibration Stabilization|  | - Pre-OR Interactive 3D SLAM  |
+| - eFAST / Pneumothorax /     |  | - Continuous S^1023 Shock-Drift    |  | - Day-1 to Day-45 LIS Biopsy  |
+|   Arterial Triage Guidance   |  |   Tracking (>0.50 rad/hr Alert)    |  |   Bridge + Causal Cleanroom   |
+| - 512B CvRDT + 256B ZK Pack  |  | - Optional Zero-Copy Bus -> H2     |  | - Fleet Biosecurity Radar     |
+└──────────────────────────────┘  └────────────────────────────────────┘  └───────────────────────────────┘
+               |                                    |                                     🡅
+               ▼                                    ▼                                     | 
+    ───────────────────────────────────────────────────────────────────────────────────────
+     [Noisy Combat Net Radio Link       [Asynchronous Mesh Update]
+     Tactical EMCON HF/VHF              (MIL-STD-188-220 / Async Sync)
+     (<2 Kbps / 3.41% LPI)
+
+• Role 1 (Warship Sickbay / Submarine / Island Garrison / Forward Battalion Aid
+  Post — Point of Injury): A compact, battery-backed or ship-isolated NEXUS-EDGE
+  unit taps existing handheld or sickbay ultrasound and ICU monitors via the
+  zero-return 24 kV optical barrier. Operating strictly in passive Channel A
+  (Copilot Mode), it projects 12.60 ms guidance overlays (>=35% retinal photon
+  floor) enabling non-specialist medical assistants and shipboard medics to
+  execute rapid eFAST internal-bleed scans, tension pneumothorax needle
+  decompression, and arterial tourniquet/clamping decisions. Complete casualty
+  state serializes into tamper-evident 512-byte CvRDT + 256-byte ZK frames.
+• Role 2 (Amphibious Hospital Ship / Naval Helicopter CASEVAC / IAF Aeromedical
+  Flight / Army Armored Field Ambulance): During evacuation across Sea-State
+  4–5 roll, rotorcraft vibration, or tracked-vehicle shock (MIL-STD-810H), a
+  MIL-STD-1275E 28V DC / marine-hardened transit node maintains unbroken
+  SE(3)-stabilized diagnostics and longitudinal S^1023 shock-drift monitoring
+  (>0.50 rad/hr pre-collapse alerts), synchronizing asynchronously over jammed
+  or EMCON <2 Kbps HF/VHF links at a 3.41% LPI duty cycle. *(Where platforms
+  independently deploy Horizon-2 robotics, Role 1/2 nodes expose a deterministic
+  zero-copy CRC32C bus to downstream safety supervisors.)*
+• Role 3/4 (Naval Command Hospitals — INHS Asvini, Kalyani, Sanjivani — &
+  Tri-Service Zonal/Command Hospitals): Before the casualty reaches the
+  operating table, the shore hospital node reconciles the complete multi-echelon
+  trauma timeline over the air-gapped CvRDT mesh, allowing trauma surgeons to
+  inspect collar-free 512^3 3D volumetric SLAM organ reconstructions prior to
+  incision, bridge Day-1 triage to Day-45 histopathology via zero-plaintext
+  TPM 2.0 PCR-sealed tokens, and update fleet-wide causal models inside TEEs.
+
+
+```
 
 ```
 ====================================================================================================
